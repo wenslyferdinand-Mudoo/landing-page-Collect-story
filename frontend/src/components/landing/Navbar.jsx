@@ -35,7 +35,7 @@ export const Navbar = () => {
     >
       <div
         className={`mx-auto max-w-7xl px-4 sm:px-6 lg:px-10 ${
-          scrolled ? "glass-strong rounded-2xl" : ""
+          scrolled || open ? "glass-strong rounded-2xl" : ""
         } transition-all duration-500`}
       >
         <div className="flex items-center justify-between py-3">
