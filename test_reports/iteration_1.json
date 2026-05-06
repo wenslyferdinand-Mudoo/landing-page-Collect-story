@@ -1,0 +1,55 @@
+{
+  "summary": "End-to-end test of Collect Story bilingual landing page MVP. Backend (11/11 pytest cases passed) and Frontend (all sections, language toggle, beta signup integration, nav anchors, CTAs verified) work as expected.",
+  "backend_issues": {
+    "critical": [],
+    "minor": []
+  },
+  "frontend_issues": {
+    "ui_bugs": [],
+    "integration_issues": [],
+    "design_issues": [
+      {"screen": "global", "issues": ["Console warning from a scroll lib: 'Please ensure that the container has a non-static position, like relative/fixed/absolute to ensure scroll offset is calculated correctly.' — non-blocking but worth tightening (likely Lenis container position)."]}
+    ]
+  },
+  "test_report_links": [
+    "/app/backend/tests/test_collect_story.py",
+    "/app/test_reports/pytest/pytest_results.xml"
+  ],
+  "action_items": [
+    "Optional: ensure Lenis scroll container has non-static CSS position to silence console warning.",
+    "Optional: surface a custom toast for invalid email in CTASection (currently relies on native HTML5 input[type=email] validation when user types something with no '@'). Backend correctly returns 400 if a malformed email reaches it."
+  ],
+  "critical_code_review_comments": [
+    "server.py beta_signup is async, idempotent, validates with EMAIL_RE, normalizes to lowercase, excludes Mongo _id via projection — clean.",
+    "All endpoints prefixed /api and CORS configured via env — good.",
+    "Frontend uses process.env.REACT_APP_BACKEND_URL via API constant — no hardcoded URLs found.",
+    "All interactive elements expose data-testid as required.",
+    "Consider EmailStr from pydantic (already imported but unused) for stronger typing on BetaSignupCreate; current regex works fine."
+  ],
+  "updated_files": [
+    "/app/backend/tests/test_collect_story.py (created)"
+  ],
+  "success_rate": {"backend": "100%", "frontend": "100%"},
+  "test_credentials": "n/a — no auth in this MVP",
+  "seed_data_creation": "Created several beta_signups records with TEST/uitest/dup/inc/Mixed_ prefixes during automated tests. Idempotency test verifies count does not grow on duplicate. No cleanup required for MVP (records are unique random emails).",
+  "retest_needed": false,
+  "main_agent_can_self_test": true,
+  "context_for_next_testing_agent": "Backend pytest suite at /app/backend/tests/test_collect_story.py covers /api/, /api/status (POST/GET), /api/beta/signup (valid/duplicate/idempotent/normalization/invalid via parametrize), /api/beta/count (increments). Frontend smoke tests should reuse the data-testid map: hero-section, social-proof-section, features-section, preview-section, how-section, compare-section, benefits-section, cta-section, footer; feature-card-0..5; how-step-0..2; compare-row-0..5; language-toggle; beta-signup-form; hero-download-btn; hero-beta-btn; cta-appstore-btn; cta-playstore-btn. Sonner toast container renders dynamic [data-sonner-toast] nodes.",
+  "verified_flows": [
+    "POST /api/beta/signup valid → 200 with id/email/created_at; success toast 'Bienvenue — nous vous contacterons très bientôt.' shown",
+    "POST /api/beta/signup duplicate → idempotent, count unchanged, returns same id",
+    "POST /api/beta/signup invalid email (5 variants) → 400",
+    "Email normalization to lowercase verified",
+    "GET /api/beta/count → integer, increments by exactly 1 after new unique signup",
+    "GET /api/ → 200 with message",
+    "POST/GET /api/status → legacy still functional",
+    "Landing page loads with hero text 'Track. Analyze. Elevate your entertainment.'",
+    "Language toggle FR↔EN switches nav text (Fonctionnalités↔Features) and persists via localStorage 'cs_lang'",
+    "All 9 sections present, 6 feature cards, 3 how-steps, 6 compare-rows",
+    "10 .iphone-frame mockups render with non-zero naturalWidth/Height (real screenshots loading from customer-assets.emergentagent.com)",
+    "hero-download-btn href=https://apps.apple.com/, hero-beta-btn scrolls to CTA section",
+    "cta-appstore-btn → https://apps.apple.com/, cta-playstore-btn → https://play.google.com/store",
+    "Navbar anchor click (#features) scrolls features-section into view"
+  ],
+  "rca of the issue": "n/a — no failing flows"
+}
