@@ -1,6 +1,9 @@
 import React from "react";
-import { Film, Instagram, Twitter, Youtube } from "lucide-react";
+import { Instagram, Twitter, Youtube } from "lucide-react";
 import { useLang } from "../../context/LanguageContext";
+
+const LOGO_URL =
+  "https://customer-assets.emergentagent.com/job_media-collection-hub/artifacts/sp6fq58o_collect_story_icon.png";
 
 export const Footer = () => {
   const { t } = useLang();
@@ -15,9 +18,11 @@ export const Footer = () => {
         <div className="flex flex-col lg:flex-row gap-12 justify-between">
           <div className="max-w-md">
             <div className="flex items-center gap-2">
-              <div className="w-9 h-9 rounded-xl bg-gradient-to-br from-[#E50914] to-[#8a0610] flex items-center justify-center">
-                <Film className="w-5 h-5 text-white" strokeWidth={2.5} />
-              </div>
+              <img
+                src={LOGO_URL}
+                alt="Collect Story"
+                className="w-9 h-9 rounded-[10px]"
+              />
               <span className="font-heading font-black text-lg">Collect Story</span>
             </div>
             <p className="mt-4 text-sm text-white/50 leading-relaxed">{t.footer.tagline}</p>
@@ -49,12 +54,14 @@ export const Footer = () => {
           </nav>
         </div>
 
-        {/* Big brand */}
-        <div
-          className="mt-16 -mb-10 text-center font-heading font-black text-white/[0.04] tracking-tighter leading-none select-none pointer-events-none"
-          style={{ fontSize: "clamp(4rem, 18vw, 18rem)" }}
-        >
-          COLLECT STORY
+        {/* Big brand watermark */}
+        <div className="mt-16 -mb-10 flex justify-center pointer-events-none select-none">
+          <img
+            src={LOGO_URL}
+            alt=""
+            aria-hidden="true"
+            className="opacity-[0.06] w-[clamp(16rem,42vw,40rem)] h-auto"
+          />
         </div>
 
         <div className="pt-10 border-t border-white/5 flex flex-col sm:flex-row gap-3 items-center justify-between text-xs text-white/40">

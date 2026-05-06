@@ -26,6 +26,17 @@ export const Hero = () => {
       <div className="absolute inset-0 grid-bg opacity-40 pointer-events-none" />
       <div className="absolute top-0 left-1/2 -translate-x-1/2 w-[800px] h-[800px] rounded-full bg-[#E50914]/10 blur-[140px] pointer-events-none" />
 
+      {/* Giant brand icon watermark */}
+      <motion.img
+        src="https://customer-assets.emergentagent.com/job_media-collection-hub/artifacts/sp6fq58o_collect_story_icon.png"
+        alt=""
+        aria-hidden="true"
+        initial={{ opacity: 0, scale: 0.9, rotate: -8 }}
+        animate={{ opacity: 0.06, scale: 1, rotate: -8 }}
+        transition={{ duration: 1.4, ease: "easeOut" }}
+        className="hidden md:block absolute -left-20 top-1/2 -translate-y-1/2 w-[520px] h-[520px] blur-[2px] pointer-events-none select-none"
+      />
+
       <div className="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-10">
         <div className="grid lg:grid-cols-12 gap-12 items-center">
           {/* Left copy */}

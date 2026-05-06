@@ -1,9 +1,11 @@
 import React, { useState, useEffect } from "react";
-import { Film, Menu, X } from "lucide-react";
+import { Menu, X } from "lucide-react";
 import { useLang } from "../../context/LanguageContext";
 
 const APP_STORE_URL = "https://apps.apple.com/";
 const PLAY_STORE_URL = "https://play.google.com/store";
+const LOGO_URL =
+  "https://customer-assets.emergentagent.com/job_media-collection-hub/artifacts/sp6fq58o_collect_story_icon.png";
 
 export const Navbar = () => {
   const { t, lang, toggle } = useLang();
@@ -42,9 +44,11 @@ export const Navbar = () => {
             className="flex items-center gap-2 group"
             data-testid="navbar-logo"
           >
-            <div className="w-9 h-9 rounded-xl bg-gradient-to-br from-[#E50914] to-[#8a0610] flex items-center justify-center glow-red">
-              <Film className="w-5 h-5 text-white" strokeWidth={2.5} />
-            </div>
+            <img
+              src={LOGO_URL}
+              alt="Collect Story"
+              className="w-9 h-9 rounded-[10px] glow-red"
+            />
             <span className="font-heading font-black text-lg tracking-tight">
               Collect Story
             </span>
