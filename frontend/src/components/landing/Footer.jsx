@@ -56,12 +56,22 @@ export const Footer = () => {
 
         {/* Big brand watermark */}
         <div className="mt-16 -mb-10 flex justify-center pointer-events-none select-none">
-          <img
-            src={LOGO_URL}
-            alt=""
-            aria-hidden="true"
-            className="opacity-[0.06] w-[clamp(16rem,42vw,40rem)] h-auto"
-          />
+          <div
+            className="overflow-hidden opacity-[0.08]"
+            style={{
+              width: "clamp(20rem, 60vw, 56rem)",
+              aspectRatio: "1 / 1",
+              borderRadius: "22%",
+            }}
+          >
+            <img
+              src={LOGO_URL}
+              alt=""
+              aria-hidden="true"
+              className="w-full h-full object-cover"
+              style={{ transform: "scale(2.45)" }}
+            />
+          </div>
         </div>
 
         <div className="pt-10 border-t border-white/5 flex flex-col sm:flex-row gap-3 items-center justify-between text-xs text-white/40">
